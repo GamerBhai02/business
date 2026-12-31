@@ -9,7 +9,8 @@
     "dev": "next dev --webpack",
     "start": "next start",
     "test:firestore": "node tests/firestore.mjs",
-    "firebase:create": "node scripts/create-firebase.mjs"
+    "firebase:create": "node scripts/create-firebase.mjs",
+    "firebase:setup": "npm exec --yes --package=firebase-tools@16.0.1 -- node scripts/create-firebase.mjs --login"
   },
   "keywords": [],
   "author": "",

@@ -8,13 +8,15 @@ Use Node 24 and npm. Run npm ci. Generate a key with openssl rand -hex 32 and se
 
 ## Create the Firebase project once
 
-For a new project only, install the official Firebase CLI, sign in with the Google account that will own the store, and run the setup from the repository root.
+For a new project only, open a terminal in the repository on your laptop with Node 24 and npm installed. Run this command once.
 
 ```sh
-npm install -g firebase-tools
-firebase login
-npm run firebase:create
+npm run firebase:setup
 ```
+
+This uses the official Firebase CLI through npm. Approve Google sign-in in your default browser on that same computer. The browser returns the result to the local CLI without a pasted code. Leave the terminal open until the rules deploy. If a different Firebase account is already signed in, check the account before granting access. Credentials stay on your laptop. This does not log in the chat workspace.
+
+If you already signed in with a globally installed Firebase CLI, use `npm run firebase:create` instead. Do not run both commands.
 
 Save the printed project ID. The script requests a new Aaram Living project with a unique suffix, a default Firestore database in Mumbai and server-only rules. It does not enable billing or generate keys. The database region is permanent. The admin SDK uses IAM and bypasses client rules. No Firebase Web App or client API key is needed.
 
