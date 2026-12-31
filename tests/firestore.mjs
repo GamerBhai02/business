@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
-const site = "http://127.0.0.1:3000";
-const emulator =
-  "http://127.0.0.1:8185/v1/projects/demo-aaram-living/databases/(default)/documents";
+const site = "http://127.0.0.1:" + Number(process.env.TEST_PORT || 3000);
+const emulator = `http://127.0.0.1:${Number(process.env.EMULATOR_PORT || 8185)}/v1/projects/demo-aaram-living/databases/(default)/documents`;
+// Firestore emulator only. This token never goes to the application.
+const owner = { headers: { Authorization: "Bearer owner" } };
 async function post(body) {
   const response = await fetch(site + "/api/admin", {
     method: "POST",
@@ -36,8 +37,10 @@ const row = {
 const doc = emulator + "/collections/" + id;
 try {
   await post({ action: "save", row });
+  assert.equal((await fetch(doc)).status, 403);
+  assert.equal((await fetch(doc, { method: "DELETE" })).status, 403);
   assert.equal(
-    (await (await fetch(doc)).json()).fields.name.stringValue,
+    (await (await fetch(doc, owner)).json()).fields.name.stringValue,
     row.name,
   );
   const page = await (await fetch(site + "/collection/" + id)).text();
@@ -52,10 +55,11 @@ try {
 } finally {
   await post({ action: "delete", row });
   await fetch(emulator + "/catalogPhotos/" + image.split("/").pop(), {
+    ...owner,
     method: "DELETE",
   });
 }
-assert.equal((await fetch(doc)).status, 404);
+assert.equal((await fetch(doc, owner)).status, 404);
 console.log(
   "Firestore write, read, branded page, photo, edit and delete passed",
 );

@@ -6,4 +6,10 @@ node_modules
 
 *.tsbuildinfo
 next-env.d.ts
-!.env.example
+!.env.sample
+
+.firebase/
+firebase-debug*.log
+firestore-debug*.log
+*firebase-adminsdk*.json
+*.service-account.json

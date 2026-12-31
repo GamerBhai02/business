@@ -6,9 +6,30 @@ Next.js Pages Router, TypeScript, Tailwind CSS, React, Firebase Admin and Firest
 
 Use Node 24 and npm. Run npm ci. Generate a key with openssl rand -hex 32 and set STORE_ADMIN_KEY in .env.local to the result. Run npm run dev and visit http://localhost:3000 and /admin. Without Firebase credentials the sample catalogue runs locally. Edits use ignored .local files and won't migrate to Firestore. Without a WhatsApp number the site previews the text. Run npm test for type checks and npm run build followed by npm start for production mode.
 
+## Create the Firebase project once
+
+For a new project only, install the official Firebase CLI, sign in with the Google account that will own the store, and run the setup from the repository root.
+
+```sh
+npm install -g firebase-tools
+firebase login
+npm run firebase:create
+```
+
+Save the printed project ID. The script requests a new Aaram Living project with a unique suffix, a default Firestore database in Mumbai and server-only rules. It does not enable billing or generate keys. The database region is permanent. The admin SDK uses IAM and bypasses client rules. No Firebase Web App or client API key is needed.
+
+If creation stops after the project exists, do not run the entire script again. Enable the Firestore API if prompted, replace PROJECT_ID with the printed ID and run only the unfinished steps.
+
+```sh
+firebase firestore:databases:create "(default)" --location asia-south1 --project PROJECT_ID
+firebase deploy --only firestore:rules --project PROJECT_ID
+```
+
 ## Connect Firestore and Vercel
 
-1. Create a dedicated Firebase project and its default Firestore database in production mode. Choose an appropriate nearby region, e.g. Mumbai if available. Keep client access denied. The app reads and writes only through server code. Create a dedicated service account with Cloud Datastore User access in that project. Generate a JSON key and keep it private. Never upload it to Git, chat or the public folder.
+Use [.env.sample](.env.sample) as the list of Vercel settings. Keep the committed values empty. For local use, copy it to .env.local. In Vercel paste the credentials directly into sensitive environment variables for Production.
+
+1. In the new project, open Google Cloud IAM & Admin → Service Accounts. Create a dedicated service account with Cloud Datastore User access in that project. Generate a JSON key and keep it private. Never upload it to Git, chat or the public folder.
 2. Import this directory as a private Next.js project in Vercel or run npx vercel from this directory. Select Node 24 and a plan suitable for commercial use. Before promoting, configure the server environment variables below in Vercel project settings. Use separate credentials for preview environments or leave them off for read-only samples. Restrict preview access.
 3. Deploy with Vercel's Next.js defaults (npm run build), or npx vercel --prod after linking. Redeploy after changing variables. Keep the public domain accessible to social preview crawlers.
 4. Sign in at /admin using the admin key. A new database starts empty. Add a collection and description, then add a name, image and optional whole-rupee starting price per design. The first photo becomes the cover. Publish, then sign in again to edit or create more. Keep one editor active at a time. The latest save replaces a collection. Share the View link on Facebook or WhatsApp. Use /custom for custom campaigns.
@@ -16,14 +37,14 @@ Use Node 24 and npm. Run npm ci. Generate a key with openssl rand -hex 32 and se
 
 ## Local Firestore test
 
-Start the Firestore emulator on 127.0.0.1 port 8185 using project demo-aaram-living. Set FIRESTORE_EMULATOR_HOST=127.0.0.1:8185 only on the local Next.js process without a service account. Use a fresh emulator and run npm run build, then npm start. In a second terminal run npm run test:firestore with the same STORE_ADMIN_KEY as the local server. This checks publishing, photo retrieval, page rendering and deletion. No real Firebase project is needed for this test.
+Run `firebase emulators:start --only firestore --project demo-aaram-living` from this directory to load firestore.rules on port 8185. Set FIRESTORE_EMULATOR_HOST=127.0.0.1:8185 only on the local Next.js process without a service account. Use a fresh emulator and run npm run build, then npm start. In a second terminal run npm run test:firestore with the same STORE_ADMIN_KEY as the local server. This checks publishing, photo retrieval, page rendering and deletion. No real Firebase project is needed for this test.
 
 ## Server environment variables
 
 - FIREBASE_SERVICE_ACCOUNT — entire service account JSON as a single JSON string of object text, starting with { and ending with }. Preserve escaped newlines inside private_key. Set as sensitive.
 - STORE_ADMIN_KEY — random private secret of at least 32 characters. Use a password manager, HTTPS and Vercel rate limiting on /api/admin. Rotate by changing the variable and redeploying. Single administrator, no separate staff roles.
 - WHATSAPP_NUMBER — public business number with country code, digits only, e.g. 91 followed by ten digits.
-- STORE_URL — public HTTPS origin without a trailing slash, used for social cards and enquiry links.
+- STORE_URL — optional public HTTPS origin without a trailing slash, used for social cards and enquiry links.
 
 Never prefix credentials with NEXT_PUBLIC_. Never commit .env files.
 
