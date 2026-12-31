@@ -23,7 +23,11 @@ export default async function handler(
   if (demo && process.env.VERCEL) return res.status(503).end();
   const { action, row, image } = req.body || {};
   try {
-    if (action === "login") return res.json({ ok: true });
+    if (action === "login")
+      return res.json({
+        ok: true,
+        emulator: Boolean(process.env.FIRESTORE_EMULATOR_HOST),
+      });
     if (action === "upload") {
       const id = randomUUID();
       const raw = Buffer.from(image, "base64");

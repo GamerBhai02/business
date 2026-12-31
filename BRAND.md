@@ -1,6 +1,12 @@
-# Indian market shortlist
+# Aaram Living
 
-The brand is undecided. Keep A N Enterprises on the storefront pending selection.
+*Comfort, made yours.*
+
+Custom furniture and furnishings in Bengaluru. The storefront uses this name directly. Domain and trademark availability remain unverified.
+
+## Earlier shortlist
+
+
 
 | Candidate | Appeal | Search caveat |
 |---|---|---|
@@ -32,5 +38,3 @@ Google Search showed no exact furniture business in the results reviewed for “
 Taanvero was a weaker candidate because Google corrected it to Tanjiro.
 
 Before spending on signage, check exact and phonetic marks in India for furniture, home textiles and retail, including classes 20, 24 and 35. Verify domain and social handle availability separately. Search results alone cannot establish legal availability.
-
-After approval, set NEXT_PUBLIC_STORE_NAME to the chosen name in Vercel and rebuild.

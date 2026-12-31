@@ -3,12 +3,23 @@ import { getFirestore } from "firebase-admin/firestore";
 import fs from "node:fs";
 import { sample, Range } from "./model";
 const key = process.env.FIREBASE_SERVICE_ACCOUNT;
-export const demo = !key;
-function db() {
-  if (!key) throw Error("Firestore not configured");
-  return getFirestore(
-    getApps()[0] || initializeApp({ credential: cert(JSON.parse(key)) }),
+const emulator = !!process.env.FIRESTORE_EMULATOR_HOST;
+if (emulator && (key || process.env.VERCEL)) {
+  throw Error(
+    "Use the Firestore emulator only locally without production credentials",
   );
+}
+export const demo = !key && !emulator;
+function db() {
+  if (demo) throw Error("Firestore not configured");
+  const app =
+    getApps()[0] ||
+    initializeApp(
+      emulator
+        ? { projectId: "demo-aaram-living" }
+        : { credential: cert(JSON.parse(key!)) },
+    );
+  return getFirestore(app);
 }
 const file = ".local.json";
 export async function list(): Promise<Range[]> {

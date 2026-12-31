@@ -7,7 +7,8 @@
     "test": "tsc --noEmit",
     "build": "next build --webpack",
     "dev": "next dev --webpack",
-    "start": "next start"
+    "start": "next start",
+    "test:firestore": "node tests/firestore.mjs"
   },
   "keywords": [],
   "author": "",

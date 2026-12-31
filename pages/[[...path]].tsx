@@ -40,7 +40,6 @@ const fields = [
   "Needed by",
   "Other details",
 ];
-const brand = process.env.NEXT_PUBLIC_STORE_NAME?.trim() || "A N Enterprises";
 export default function Store({
   rows,
   current: r,
@@ -90,7 +89,7 @@ export default function Store({
     } catch {}
   }
   function contact(s: string) {
-    const message = "Hello " + brand + ",\n" + s;
+    const message = "Hello Aaram Living,\n" + s;
     if (!phone) {
       P(message);
       setTimeout(() => document.querySelector("dialog")?.showModal(), 0);
@@ -117,7 +116,7 @@ export default function Store({
         rel="noopener noreferrer"
         href={
           "https://wa.me/?text=" +
-          encodeURIComponent(title + " · " + brand + " " + url)
+          encodeURIComponent(title + " · Aaram Living " + url)
         }
       >
         WhatsApp ↗
@@ -127,11 +126,10 @@ export default function Store({
   return (
     <>
       <Head>
-        <title>
-          {title} | {brand}
-        </title>
+        <title>{title} | Aaram Living</title>
+        <meta property="og:site_name" content="Aaram Living" />
         <meta name="description" content={desc} />
-        <meta property="og:title" content={title + " | " + brand} />
+        <meta property="og:title" content={title + " | Aaram Living"} />
         <meta property="og:type" content="website" />
         <meta property="og:description" content={desc} />
         <meta property="og:url" content={url} />
@@ -145,7 +143,7 @@ export default function Store({
       </Head>
       <nav className="wrap flex justify-between items-center flex-wrap">
         <a className="logo" href="/">
-          {brand}
+          Aaram Living
         </a>
         <div className="flex gap-6">
           <a href="/#collections">Collections</a>
@@ -163,9 +161,9 @@ export default function Store({
               <div className="wrap">
                 <small>Bangalore · Made to measure</small>
                 <h1>
-                  Furniture shaped
+                  Comfort,
                   <br />
-                  around you.
+                  made yours.
                 </h1>
                 <p>
                   Choose the proportions, fabric and finish.
@@ -427,7 +425,7 @@ export default function Store({
       </main>
       <footer className="wrap">
         <a className="logo" href="/">
-          {brand}
+          Aaram Living
         </a>
         <p>Made-to-order furnishings · Bangalore</p>
         {!path && share}

@@ -11,4 +11,5 @@ with sync_playwright() as p:
    t.locator('form button').click()
   else:t.get_by_text('Enquire on WhatsApp').click()
   t.wait_for_url('https://wa.me/**')
+  assert "Hello Aaram Living," in unquote(t.url)
   print(unquote(t.url))

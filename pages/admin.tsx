@@ -77,9 +77,10 @@ export default function Admin({
   return (
     <main className="wrap py-12">
       <Head>
+        <title>Collections | Aaram Living Admin</title>
         <meta name="robots" content="noindex" />
       </Head>
-      <a href="/">← Storefront</a>
+      <a href="/">← Aaram Living</a>
       <h1>Collections</h1>
       {demo && <p>Demo catalogue · local changes only</p>}
       {!open ? (

@@ -1,6 +1,4 @@
-# business
-
-# Bangalore storefront
+# Aaram Living
 
 Next.js Pages Router, TypeScript, Tailwind CSS, React, Firebase Admin and Firestore. Designed for Vercel's Node runtime. The public order flow is a quote request. The buyer reviews and sends it in WhatsApp. There is no card capture, automatic order confirmation or saved customer database.
 
@@ -16,9 +14,9 @@ Use Node 24 and npm. Run npm ci. Generate a key with openssl rand -hex 32 and se
 4. Sign in at /admin using the admin key. A new database starts empty. Add a collection and description, then add a name, image and optional whole-rupee starting price per design. The first photo becomes the cover. Publish, then sign in again to edit or create more. Keep one editor active at a time. The latest save replaces a collection. Share the View link on Facebook or WhatsApp. Use /custom for custom campaigns.
 5. Test an actual phone handoff before promoting. Confirm the recipient and check link previews on both platforms. Customers attach photos inside WhatsApp. No social account access is required. Share controls open a composer and never auto-post.
 
-## Brand name
+## Local Firestore test
 
-Set NEXT_PUBLIC_STORE_NAME in Vercel and rebuild to update the storefront, social previews and WhatsApp greeting together. The default is A N Enterprises.
+Start the Firestore emulator on 127.0.0.1 port 8185 using project demo-aaram-living. Set FIRESTORE_EMULATOR_HOST=127.0.0.1:8185 only on the local Next.js process without a service account. Use a fresh emulator and run npm run build, then npm start. In a second terminal run npm run test:firestore with the same STORE_ADMIN_KEY as the local server. This checks publishing, photo retrieval, page rendering and deletion. No real Firebase project is needed for this test.
 
 ## Server environment variables
 
